@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joe Abou Rjeily - Video Editor</title>
+<style>
+       @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;600&display=swap');
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+       }
+       body {
+           font-family: 'Inter', sans-serif;
+           background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+           color: #ffffff;
+           min-height: 100vh;
+           overflow-x: hidden;
+       }
+       .top-banner {
+           background: linear-gradient(90deg, #ff006e 0%, #8338ec 50%, #3a86ff 100%);
+           padding: 20px;
+           text-align: center;
+           font-family: 'Montserrat', sans-serif;
+           font-weight: 900;
+           font-size: 2rem;
+           letter-spacing: 3px;
+           text-transform: uppercase;
+           animation: neonPulse 2s ease-in-out infinite;
+           box-shadow: 0 8px 32px rgba(255, 0, 110, 0.4);
+           position: relative;
+           overflow: hidden;
+       }
+       .top-banner::before {
+           content: '';
+           position: absolute;
+           top: -50%;
+           left: -50%;
+           width: 200%;
+           height: 200%;
+           background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+           animation: shine 3s infinite;
+       }
+       @keyframes neonPulse {
+           0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff006e, 0 0 40px #ff006e; }
+           50% { text-shadow: 0 0 20px #fff, 0 0 30px #8338ec, 0 0 40px #8338ec, 0 0 50px #8338ec; }
+       }
+       @keyframes shine {
+           0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+           100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+       }
+       .container {
+           max-width: 1200px;
+           margin: 0 auto;
+           padding: 40px 20px;
+       }
+       .main-header {
+           text-align: center;
+           font-family: 'Montserrat', sans-serif;
+           font-size: 2.5rem;
+           margin: 40px 0;
+           background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+           background-clip: text;
+           animation: gradientShift 3s ease infinite;
+       }
+       @keyframes gradientShift {
+           0%, 100% { filter: hue-rotate(0deg); }
+           50% { filter: hue-rotate(20deg); }
+       }
+       .intro-block {
+           background: rgba(255, 255, 255, 0.05);
+           border: 2px solid rgba(131, 56, 236, 0.3);
+           border-radius: 20px;
+           padding: 30px;
+           margin: 30px 0;
+           backdrop-filter: blur(10px);
+           transition: all 0.3s ease;
+       }
+       .intro-block:hover {
+           border-color: rgba(131, 56, 236, 0.6);
+           transform: translateY(-5px);
+           box-shadow: 0 10px 40px rgba(131, 56, 236, 0.3);
+       }
+       .intro-block p {
+           font-size: 1.2rem;
+           line-height: 1.8;
+           color: #e0e0e0;
+       }
+       .section {
+           margin: 40px 0;
+           padding: 30px;
+           background: rgba(255, 255, 255, 0.03);
+           border-radius: 15px;
+           border-left: 4px solid #8338ec;
+       }
+       .section h2 {
+           font-family: 'Montserrat', sans-serif;
+           font-size: 1.8rem;
+           margin-bottom: 20px;
+           color: #3a86ff;
+           display: flex;
+           align-items: center;
+           gap: 15px;
+       }
+       .gear-grid {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+           gap: 15px;
+           margin-top: 20px;
+       }
+       .gear-item {
+           background: rgba(58, 134, 255, 0.1);
+           padding: 15px;
+           border-radius: 10px;
+           text-align: center;
+           font-weight: 600;
+           transition: all 0.3s ease;
+       }
+       .gear-item:hover {
+           background: rgba(58, 134, 255, 0.2);
+           transform: scale(1.05);
+       }
+       .skills-list {
+           display: flex;
+           flex-wrap: wrap;
+           gap: 15px;
+           margin-top: 20px;
+       }
+       .skill-tag {
+           background: linear-gradient(135deg, #ff006e, #8338ec);
+           padding: 12px 24px;
+           border-radius: 25px;
+           font-weight: 600;
+           transition: all 0.3s ease;
+           cursor: default;
+       }
+       .skill-tag:hover {
+           transform: translateY(-3px);
+           box-shadow: 0 5px 20px rgba(255, 0, 110, 0.4);
+       }
+       .experience-list {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+           gap: 15px;
+           margin-top: 20px;
+       }
+       .experience-item {
+           background: rgba(131, 56, 236, 0.1);
+           padding: 20px;
+           border-radius: 10px;
+           border: 1px solid rgba(131, 56, 236, 0.3);
+           transition: all 0.3s ease;
+       }
+       .experience-item:hover {
+           border-color: rgba(131, 56, 236, 0.6);
+           transform: translateX(10px);
+       }
+       .pricing-box {
+           background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(131, 56, 236, 0.2));
+           border: 3px solid #ff006e;
+           border-radius: 20px;
+           padding: 40px;
+           margin: 50px 0;
+           text-align: center;
+           box-shadow: 0 0 40px rgba(255, 0, 110, 0.3);
+           animation: neonBorder 2s ease-in-out infinite;
+       }
+       @keyframes neonBorder {
+           0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 110, 0.3), 0 0 40px rgba(255, 0, 110, 0.2); }
+           50% { box-shadow: 0 0 30px rgba(131, 56, 236, 0.4), 0 0 60px rgba(131, 56, 236, 0.3); }
+       }
+       .pricing-box h2 {
+           font-family: 'Montserrat', sans-serif;
+           font-size: 2rem;
+           margin-bottom: 20px;
+           color: #ff006e;
+       }
+       .pricing-box p {
+           font-size: 1.3rem;
+           line-height: 1.8;
+       }
+       .contact-footer {
+           background: rgba(255, 255, 255, 0.05);
+           border-radius: 20px;
+           padding: 40px;
+           text-align: center;
+           margin-top: 50px;
+           border: 2px solid rgba(58, 134, 255, 0.3);
+       }
+       .contact-footer h3 {
+           font-family: 'Montserrat', sans-serif;
+           font-size: 1.8rem;
+           margin-bottom: 20px;
+           color: #3a86ff;
+       }
+       .contact-footer p {
+           font-size: 1.2rem;
+           margin-bottom: 20px;
+       }
+       .contact-links {
+           display: flex;
+           justify-content: center;
+           gap: 30px;
+           flex-wrap: wrap;
+           margin-top: 20px;
+       }
+       .contact-btn {
+           background: linear-gradient(135deg, #3a86ff, #8338ec);
+           color: white;
+           padding: 15px 35px;
+           border-radius: 30px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 1.1rem;
+           transition: all 0.3s ease;
+           display: inline-block;
+       }
+       .contact-btn:hover {
+           transform: translateY(-5px);
+           box-shadow: 0 10px 30px rgba(58, 134, 255, 0.5);
+       }
+       @media (max-width: 768px) {
+           .top-banner {
+               font-size: 1.5rem;
+               padding: 15px;
+           }
+           .main-header {
+               font-size: 1.8rem;
+           }
+           .intro-block p {
+               font-size: 1rem;
+           }
+           .section h2 {
+               font-size: 1.5rem;
+           }
+           .pricing-box {
+               padding: 25px;
+           }
+       }
+</style>
+</head>
+<body>
+<div class="top-banner">
+       ⚡️ NEW VIDEO EDITOR IN TOWN ⚡️
+</div>
+<div class="container">
+<h1 class="main-header">
+           🎬 Bringing Stories to Life — One Edit at a Time 🎥
+</h1>
+<div class="intro-block">
+<p>👤 <strong>I'm Joe Abou Rjeily</strong>, a start-up video editor with a trade diploma (DEP) and full professional gear — ready to create standout visuals for clients of all kinds.</p>
+</div>
+<div class="section">
+<h2>🎥 Professional Gear</h2>
+<div class="gear-grid">
+<div class="gear-item">📷 Sony FX30</div>
+<div class="gear-item">🔍 24-70mm lens</div>
+<div class="gear-item">🎬 Gimbals</div>
+<div class="gear-item">🎤 Professional Mics</div>
+<div class="gear-item">🚁 DJI Osmo 3</div>
+<div class="gear-item">📺 Shinobi Monitor</div>
+</div>
+</div>
+<div class="section">
+<h2>🎬 Experience</h2>
+<div class="experience-list">
+<div class="experience-item">🎞️ Short Films</div>
+<div class="experience-item">⚽ Sports Edits</div>
+<div class="experience-item">📽️ Documentaries</div>
+<div class="experience-item">📱 Social Media Content</div>
+<div class="experience-item">🏢 Branded Content</div>
+</div>
+</div>
+<div class="section">
+<h2>🖥️ Skills & Software</h2>
+<div class="skills-list">
+<div class="skill-tag">Premiere Pro</div>
+<div class="skill-tag">Avid Media Composer</div>
+<div class="skill-tag">After Effects</div>
+<div class="skill-tag">Photoshop</div>
+<div class="skill-tag">Color Grading</div>
+<div class="skill-tag">VFX</div>
+</div>
+</div>
+<div class="pricing-box">
+<h2>💰 Pricing</h2>
+<p><strong>Starting at $100</strong> for social content</p>
+<p>Custom packages up to <strong>$150+</strong> depending on project needs</p>
+</div>
+<div class="contact-footer">
+<h3>📩 Now Open for Collaborations</h3>
+<p>Businesses • Athletes • Creators • Brands</p>
+<div class="contact-links">
+<a href="mailto:joe.abourjeily04@gmail.com" class="contact-btn">📧 joe.abourjeily04@gmail.com</a>
+<a href="mailto:joe.abourjeily04@gmail.com" class="contact-btn">✉️ Inquire Now 🚀</a>
+</div>
+</div>
+</div>
+</body>
+</html>
